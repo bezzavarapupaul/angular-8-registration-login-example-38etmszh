@@ -1,0 +1,177 @@
+<h2>Register</h2>
+<form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+  <!-- Full Name -->
+  <div class="form-group">
+    <label for="fullName">Full Name</label>
+    <input
+      type="text"
+      formControlName="fullName"
+      class="form-control"
+      [ngClass]="{ 'is-invalid': submitted && f.fullName.errors }"
+    />
+    <div *ngIf="submitted && f.fullName.errors" class="invalid-feedback">
+      <div *ngIf="f.fullName.errors.required">Full Name is required</div>
+      <div *ngIf="f.fullName.errors.minlength">
+        Full Name must be at least 3 characters
+      </div>
+    </div>
+  </div>
+
+  <!-- Email -->
+  <div class="form-group">
+    <label for="email">Email</label>
+    <input
+      type="email"
+      formControlName="email"
+      class="form-control"
+      [ngClass]="{ 'is-invalid': submitted && f.email.errors }"
+    />
+    <div *ngIf="submitted && f.email.errors" class="invalid-feedback">
+      <div *ngIf="f.email.errors.required">Email is required</div>
+      <div *ngIf="f.email.errors.email">Enter a valid email</div>
+    </div>
+  </div>
+
+  <!-- Date of Birth -->
+  <div class="form-group">
+    <label for="dob">Date of Birth</label>
+    <input
+      type="date"
+      formControlName="dob"
+      class="form-control"
+      [ngClass]="{ 'is-invalid': submitted && f.dob.errors }"
+    />
+    <div *ngIf="submitted && f.dob.errors" class="invalid-feedback">
+      <div *ngIf="f.dob.errors.required">Date of Birth is required</div>
+    </div>
+  </div>
+
+  <!-- Country -->
+  <div class="form-group">
+    <label for="country">Country</label>
+    <select
+      formControlName="country"
+      class="form-control"
+      [ngClass]="{ 'is-invalid': submitted && f.country.errors }"
+    >
+      <option value="">Select Country</option>
+      <option *ngFor="let c of countries" [value]="c">{{ c }}</option>
+    </select>
+    <div *ngIf="submitted && f.country.errors" class="invalid-feedback">
+      <div *ngIf="f.country.errors.required">Country is required</div>
+    </div>
+  </div>
+
+  <!-- State -->
+  <div class="form-group">
+    <label for="state">State</label>
+    <select
+      formControlName="state"
+      class="form-control"
+      [ngClass]="{ 'is-invalid': submitted && f.state.errors }"
+    >
+      <option value="">Select State</option>
+      <option *ngFor="let s of states" [value]="s">{{ s }}</option>
+    </select>
+    <div *ngIf="submitted && f.state.errors" class="invalid-feedback">
+      <div *ngIf="f.state.errors.required">State is required</div>
+    </div>
+  </div>
+
+  <!-- City -->
+  <div class="form-group">
+    <label for="city">City</label>
+    <select
+      formControlName="city"
+      class="form-control"
+      [ngClass]="{ 'is-invalid': submitted && f.city.errors }"
+    >
+      <option value="">Select City</option>
+      <option *ngFor="let city of cities" [value]="city">{{ city }}</option>
+    </select>
+    <div *ngIf="submitted && f.city.errors" class="invalid-feedback">
+      <div *ngIf="f.city.errors.required">City is required</div>
+    </div>
+  </div>
+
+  <!-- Address -->
+  <div class="form-group">
+    <label for="address">Address</label>
+    <textarea
+      formControlName="address"
+      class="form-control"
+      [ngClass]="{ 'is-invalid': submitted && f.address.errors }"
+    ></textarea>
+    <div *ngIf="submitted && f.address.errors" class="invalid-feedback">
+      <div *ngIf="f.address.errors.required">Address is required</div>
+    </div>
+  </div>
+
+  <!-- Phone Number -->
+  <div class="form-group">
+    <label for="phone">Phone Number</label>
+    <input
+      type="text"
+      formControlName="phone"
+      class="form-control"
+      [ngClass]="{ 'is-invalid': submitted && f.phone.errors }"
+    />
+    <div *ngIf="submitted && f.phone.errors" class="invalid-feedback">
+      <div *ngIf="f.phone.errors.required">Phone Number is required</div>
+      <div *ngIf="f.phone.errors.pattern">
+        Phone number must be 10–15 digits
+      </div>
+    </div>
+  </div>
+
+  <!-- Password -->
+  <div class="form-group">
+    <label for="password">Password</label>
+    <input
+      type="password"
+      formControlName="password"
+      class="form-control"
+      [ngClass]="{ 'is-invalid': submitted && f.password.errors }"
+    />
+    <div *ngIf="submitted && f.password.errors" class="invalid-feedback">
+      <div *ngIf="f.password.errors.required">Password is required</div>
+      <div *ngIf="f.password.errors.minlength">
+        Password must be at least 8 characters
+      </div>
+      <div *ngIf="f.password.errors.pattern">
+        Password must contain letters and numbers
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Password -->
+  <div class="form-group">
+    <label for="confirmPassword">Confirm Password</label>
+    <input
+      type="password"
+      formControlName="confirmPassword"
+      class="form-control"
+      [ngClass]="{
+        'is-invalid': submitted && f.confirmPassword.errors
+      }"
+    />
+    <div *ngIf="submitted && f.confirmPassword.errors" class="invalid-feedback">
+      <div *ngIf="f.confirmPassword.errors.required">
+        Confirm Password is required
+      </div>
+      <div *ngIf="f.confirmPassword.errors.mustMatch">Passwords must match</div>
+    </div>
+  </div>
+
+  <!-- Submit -->
+  <div class="form-group">
+    <button [disabled]="loading" class="btn btn-primary">
+      <span
+        *ngIf="loading"
+        class="spinner-border spinner-border-sm mr-1"
+      ></span>
+      Register
+    </button>
+    <a routerLink="/login" class="btn btn-link">Cancel</a>
+  </div>
+</form>
